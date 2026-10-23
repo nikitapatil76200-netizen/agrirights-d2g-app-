@@ -1,0 +1,184 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>AGRIRIGHTS – Prototype</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Mukta:wght@400;600;800&display=swap">
+<style>
+:root{--bg:#E8EEF7;--panel:#fff;--ink:#0B2A5B;--ink2:#41567c;--line:#D3DDEE;--blue:#0B2A5B;--blue2:#16418A;--soft:#EEF3FB;--green:#1E9E5A;--greenbg:#E3F6EB;--red:#D93636;--amber:#B7791F;--phone:#0B1B38;
+box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#060E1F;--panel:#0F1D3A;--ink:#EAF0FB;--ink2:#9DB0D3;--line:#233459;--blue:#2F63C8;--blue2:#4A7BE0;--soft:#14264A;--green:#2DBE74;--greenbg:#10392A;--phone:#02070F}}
+:root[data-theme="dark"]{--bg:#060E1F;--panel:#0F1D3A;--ink:#EAF0FB;--ink2:#9DB0D3;--line:#233459;--blue:#2F63C8;--blue2:#4A7BE0;--soft:#14264A;--green:#2DBE74;--greenbg:#10392A;--phone:#02070F}
+*{box-sizing:border-box;margin:0}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+body{background:var(--bg);color:var(--ink);font-family:"Mukta","Noto Sans Devanagari","Nirmala UI",system-ui,sans-serif;line-height:1.4}
+.top{display:flex;align-items:center;gap:14px;padding:14px 24px;background:var(--panel);border-bottom:1px solid var(--line);flex-wrap:wrap}
+.logo{width:34px;height:34px;border-radius:9px;background:var(--blue);color:#fff;display:grid;place-items:center;font-weight:800}
+.top h1{font-size:18px;font-weight:800}.top p{font-size:13px;color:var(--ink2)}
+.sp{flex:1}
+.top button{font:inherit;font-size:13px;border:1px solid var(--line);background:var(--soft);color:var(--ink);border-radius:8px;padding:6px 12px;cursor:pointer}
+.stage{display:flex;gap:28px;justify-content:center;flex-wrap:wrap;padding:28px 16px 40px}
+.col{display:flex;flex-direction:column;align-items:center;gap:12px}
+.cap{font-size:14px;font-weight:600;color:var(--ink2)}
+.phone{width:340px;height:700px;border-radius:40px;background:var(--phone);padding:10px;box-shadow:0 18px 40px rgba(11,42,91,.25);position:relative;transition:outline-color .3s;outline:3px solid transparent;outline-offset:6px}
+.phone.hl{outline-color:var(--green)}
+.screen{height:100%;border-radius:31px;background:#fff;color:#0B2A5B;overflow:hidden auto;display:flex;flex-direction:column;--line:#D3DDEE}
+.notch{height:22px;display:flex;justify-content:space-between;padding:6px 20px 0;font-size:11px;font-weight:600;color:#0B2A5B;flex:none}
+.bar{background:#0B2A5B;color:#fff;padding:14px 16px;flex:none}
+.bar b{display:block;font-size:19px;font-weight:800;letter-spacing:.3px}.bar span{font-size:13px;opacity:.85}
+.body{padding:14px;display:flex;flex-direction:column;gap:11px;flex:1}
+.card{border:1px solid #D3DDEE;border-radius:14px;padding:11px 12px;background:#fff}
+.lab{font-size:12px;color:#41567c}
+.lang{display:flex;align-items:center;justify-content:space-between;background:#EEF3FB;border-radius:12px;padding:10px 12px;font-weight:600}
+.lang span:last-child{background:#0B2A5B;color:#fff;border-radius:8px;padding:3px 10px;font-size:14px}
+.hero{text-align:center;padding:6px 4px;font-size:15px;color:#41567c}
+.hero big{display:block;font-size:22px;font-weight:800;color:#0B2A5B;margin-bottom:4px}
+.mic{border:0;font:inherit;cursor:pointer;width:100%;background:#0B2A5B;color:#fff;border-radius:22px;padding:22px 14px;font-weight:800;font-size:18px;display:flex;flex-direction:column;align-items:center;gap:10px;box-shadow:0 8px 20px rgba(11,42,91,.35)}
+.mic .ring{width:72px;height:72px;border-radius:50%;background:#fff;color:#0B2A5B;display:grid;place-items:center;position:relative}
+.mic.on .ring::after{content:"";position:absolute;inset:-8px;border-radius:50%;border:3px solid #fff;animation:p 1.1s infinite}
+@keyframes p{from{transform:scale(.8);opacity:1}to{transform:scale(1.35);opacity:0}}
+@media (prefers-reduced-motion:reduce){.mic.on .ring::after{animation:none}}
+.mic small{font-weight:600;font-size:13px;opacity:.9;min-height:18px}
+.foot{margin-top:auto;text-align:center;font-size:12px;color:#41567c;padding:6px}
+.gps{background:#0B2A5B;color:#fff;border-radius:14px;padding:11px 12px}
+.gps .h{display:flex;align-items:center;gap:8px;font-weight:800;font-size:14px}
+.dot{width:10px;height:10px;border-radius:50%;background:#35D487;box-shadow:0 0 0 0 #35D487;animation:p2 1.6s infinite}
+@keyframes p2{70%{box-shadow:0 0 0 8px transparent}}
+.gps .c{display:grid;grid-template-columns:1fr 1fr;gap:6px;margin-top:8px;font-size:13px}
+.gps .c div{background:rgba(255,255,255,.12);border-radius:8px;padding:6px 8px}
+.gps .t{margin-top:7px;font-size:12px;opacity:.95}
+.row{display:flex;gap:10px;align-items:center}
+.ico{width:36px;height:36px;border-radius:10px;background:#EEF3FB;display:grid;place-items:center;flex:none}
+.ok{color:#1E9E5A;font-weight:800;font-size:12px}
+.cam{border-radius:16px;background:linear-gradient(160deg,#1b3566,#0a1730);color:#fff;height:170px;position:relative;overflow:hidden;display:flex;align-items:flex-end;justify-content:center;padding:10px}
+.cam::before{content:"";position:absolute;inset:14px;border:2px dashed rgba(255,255,255,.45);border-radius:10px}
+.cam .tag{position:absolute;top:20px;left:22px;font-size:11px;background:rgba(0,0,0,.45);padding:2px 8px;border-radius:6px}
+.cam .lock{position:absolute;top:20px;right:22px;font-size:11px;background:#1E9E5A;padding:2px 8px;border-radius:6px}
+.cam .mid{position:absolute;inset:0;display:grid;place-items:center;font-size:13px;opacity:.75;text-align:center;padding:0 40px}
+.rec{position:relative;z-index:1;border:0;font:inherit;cursor:pointer;width:100%;background:#D93636;color:#fff;font-weight:800;font-size:15px;border-radius:12px;padding:11px;display:flex;justify-content:center;gap:8px;align-items:center}
+.rec i{width:12px;height:12px;border-radius:50%;background:#fff}
+.rec.on i{animation:p2 1s infinite;border-radius:3px}
+.guard{background:#FFF6E5;border:1px solid #F1D79C;color:#7a5410;border-radius:12px;padding:9px 11px;font-size:13px;display:flex;gap:9px;align-items:center}
+.go{border:0;font:inherit;cursor:pointer;width:100%;background:#1E9E5A;color:#fff;font-weight:800;font-size:18px;border-radius:16px;padding:17px;box-shadow:0 8px 18px rgba(30,158,90,.35)}
+.go:disabled{opacity:.55;cursor:not-allowed;box-shadow:none}
+.chk{width:104px;height:104px;border-radius:50%;background:#1E9E5A;display:grid;place-items:center;margin:6px auto 0;box-shadow:0 0 0 10px #E3F6EB}
+.big{text-align:center;font-size:20px;font-weight:800;color:#0B2A5B;line-height:1.25}
+.badge{background:#0B2A5B;color:#fff;border-radius:14px;padding:11px 12px;display:flex;gap:10px;align-items:center;font-size:13px}
+.track{display:flex;justify-content:space-between;margin:10px 4px 2px;position:relative}
+.track::before{content:"";position:absolute;left:10px;right:10px;top:9px;height:3px;background:#D3DDEE}
+.st{position:relative;text-align:center;font-size:11px;width:25%;color:#41567c}
+.st i{display:block;width:20px;height:20px;border-radius:50%;background:#D3DDEE;margin:0 auto 4px;border:3px solid #fff;position:relative}
+.st.d i{background:#1E9E5A}.st.n i{background:#0B2A5B}
+.timer{background:#0B2A5B;color:#fff;border-radius:16px;text-align:center;padding:13px 10px}
+.timer b{display:block;font-size:30px;font-weight:800;letter-spacing:1px;margin-top:2px}
+.timer small{font-size:12px;opacity:.85}
+.hint{max-width:340px;text-align:center;font-size:12px;color:var(--ink2)}
+</style>
+</head>
+<body>
+<header class="top">
+  <div class="logo">A</div>
+  <div><h1>AGRIRIGHTS – Prototype Dashboard</h1><p>Direct-to-Government (D2G) trust bridge · tap through the 3 screens</p></div>
+  <div class="sp"></div>
+  <button id="reset">Restart demo</button>
+</header>
+
+<main class="stage">
+<!-- Screen 1 -->
+<section class="col">
+  <div class="cap">Screen 1 – Onboarding</div>
+  <div class="phone" id="p1"><div class="screen">
+    <div class="notch"><span>9:41</span><span>5G ▮▮▮</span></div>
+    <div class="bar"><b>AGRIRIGHTS</b><span>Farmer Income Protection</span></div>
+    <div class="body">
+      <div class="hero"><big>नमस्कार, शेतकरी मित्रा</big>Report crop damage directly to the government. No middlemen.</div>
+      <div class="lang"><span>🌐 Language / भाषा</span><span>मराठी (Marathi)</span></div>
+      <button class="mic" id="mic" aria-label="Start Marathi voice report">
+        <span class="ring"><svg width="38" height="38" viewBox="0 0 24 24" fill="none" stroke="#0B2A5B" stroke-width="2.2" stroke-linecap="round"><rect x="9" y="3" width="6" height="12" rx="3" fill="#0B2A5B"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/></svg></span>
+        <span>मराठी व्हॉईस इनपुट<br>(Start Voice Report)</span>
+        <small id="micMsg">Tap and speak. No typing needed.</small>
+      </button>
+      <div class="card row"><div class="ico">🔒</div><div><b style="font-size:14px">Your report goes straight to the government</b><div class="lab">No agent. No fees. Voice only.</div></div></div>
+      <div class="foot">Powered by Bhashini AI Translation</div>
+    </div>
+  </div></div>
+</section>
+
+<!-- Screen 2 -->
+<section class="col">
+  <div class="cap">Screen 2 – 3-Click E-Panchnama</div>
+  <div class="phone" id="p2"><div class="screen">
+    <div class="notch"><span>9:42</span><span>5G ▮▮▮</span></div>
+    <div class="bar"><b>E-Panchnama Survey</b><span>Click 1: Location · Click 2: Record · Click 3: Submit</span></div>
+    <div class="body">
+      <div class="gps">
+        <div class="h"><span class="dot"></span>GPS Location &amp; Geo-Locking Active</div>
+        <div class="c"><div>Lat: <b id="lat">18.52043° N</b></div><div>Long: <b id="lon">73.85674° E</b></div></div>
+        <div class="t">🔐 Timestamp locked: <b id="ts">--</b></div>
+      </div>
+      <div class="card row"><div class="ico">📜</div><div><b style="font-size:14px">MahaBhulekh 7/12 Land Records</b><div class="ok">✔ Automatically Linked via API</div></div></div>
+      <div class="cam">
+        <span class="tag" id="camTag">LIVE CAMERA</span><span class="lock">🔒 LOCKED</span>
+        <div class="mid" id="camMid">Point at the damaged crop. Camera is live-only.</div>
+        <button class="rec" id="rec"><i></i><span id="recTxt">Record 30-Sec Crop Damage Video</span></button>
+      </div>
+      <div class="guard"><span style="font-size:20px">🛡️</span><span><b>OpenCV &amp; TensorFlow Guard Enabled</b><br>(No Gallery Uploads Allowed)</span></div>
+      <button class="go" id="go" disabled>Submit Digital Survey to Government</button>
+    </div>
+  </div></div>
+</section>
+
+<!-- Screen 3 -->
+<section class="col">
+  <div class="cap">Screen 3 – Disbursement &amp; Success</div>
+  <div class="phone" id="p3"><div class="screen">
+    <div class="notch"><span>9:44</span><span>5G ▮▮▮</span></div>
+    <div class="bar"><b>Survey Submitted</b><span>Ref: MH-PN-2026-084217</span></div>
+    <div class="body">
+      <div class="chk"><svg width="60" height="60" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></div>
+      <div class="big">100% Verified Digital Survey Report Generated</div>
+      <div class="badge"><span style="font-size:22px">⛓️</span><span><b>Tamper-Proof Record Written to Hyperledger Fabric Blockchain</b></span></div>
+      <div class="card">
+        <b style="font-size:14px">Instant PM-KISAN / PFMS Direct-to-Bank Payout Initiated</b>
+        <div class="track"><div class="st d"><i></i>Survey</div><div class="st d"><i></i>Verified</div><div class="st n"><i></i>PFMS</div><div class="st"><i></i>Bank</div></div>
+      </div>
+      <div class="timer"><small>Guaranteed Payout Settlement Within:</small><b id="cd">15 Days</b><small id="cdSub">15 d : 00 h : 00 m : 00 s</small></div>
+    </div>
+  </div></div>
+</section>
+</main>
+<p class="hint" style="margin:-16px auto 30px">Prototype simulation: all coordinates, IDs and timers are sample data.</p>
+
+<script>
+(function(){
+var $=function(i){return document.getElementById(i)};
+var pad=function(n){return String(n).padStart(2,"0")};
+var d=new Date(),months=["Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"];
+$("ts").textContent=pad(d.getDate())+" "+months[d.getMonth()]+" "+d.getFullYear()+", "+pad(d.getHours())+":"+pad(d.getMinutes())+":"+pad(d.getSeconds())+" IST";
+// live GPS jitter
+var la=18.52043,lo=73.85674;
+setInterval(function(){la+=(Math.random()-.5)*2e-5;lo+=(Math.random()-.5)*2e-5;$("lat").textContent=la.toFixed(5)+"° N";$("lon").textContent=lo.toFixed(5)+"° E"},1200);
+function hl(id){["p1","p2","p3"].forEach(function(p){$(p).classList.toggle("hl",p===id)});$(id).scrollIntoView({behavior:"smooth",block:"center",inline:"center"})}
+// screen 1
+$("mic").onclick=function(){var m=$("mic");m.classList.add("on");$("micMsg").textContent="ऐकत आहे… (Listening…)";
+ setTimeout(function(){m.classList.remove("on");$("micMsg").textContent="✔ Heard & translated by Bhashini";hl("p2")},2200)};
+// screen 2 recording
+var recT=null,secs=0,done=false;
+$("rec").onclick=function(){
+ if(done||recT)return;var r=$("rec");r.classList.add("on");$("camTag").textContent="● REC";$("camMid").textContent="Recording live. Keep the crop in frame.";
+ recT=setInterval(function(){secs++;$("recTxt").textContent="Recording 0:"+pad(Math.min(secs,30))+" / 0:30";
+  if(secs>=30){clearInterval(recT);recT=null;done=true;r.classList.remove("on");$("recTxt").textContent="✔ Video Recorded & Locked";$("camTag").textContent="LIVE CAMERA";$("camMid").textContent="AI check passed: live capture, no edits.";$("go").disabled=false}
+ },250)};
+// screen 3
+var cdT=null;
+function startCd(){var end=Date.now()+15*86400000;clearInterval(cdT);
+ cdT=setInterval(function(){var l=Math.max(0,end-Date.now()),dd=Math.floor(l/86400000),h=Math.floor(l/3600000)%24,m=Math.floor(l/60000)%60,s=Math.floor(l/1000)%60;
+  $("cdSub").textContent=dd+" d : "+pad(h)+" h : "+pad(m)+" m : "+pad(s)+" s"},1000)}
+$("go").onclick=function(){$("go").textContent="Submitted ✔";$("go").disabled=true;startCd();hl("p3")};
+startCd();
+$("reset").onclick=function(){location.reload()};
+})();
+</script>
+</body>
+</html>
