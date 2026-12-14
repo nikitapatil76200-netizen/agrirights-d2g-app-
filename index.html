@@ -1,184 +1,125 @@
 <!DOCTYPE html>
-<html lang="en">
-<head>
-<meta charset="utf-8">
+<html lang="en"><head><meta charset="utf-8"><title>AGRIRIGHTS – Farmer Income Protection</title>
+<meta name="claude:search" content="Interactive prototype of AGRIRIGHTS, a farmer crop-damage reporting app with a 3-click digital E-Panchnama, AI verification, payment tracking and an officer dashboard. Shows five phone screens side by side or as a clickable app. Simulated data from Sanjori, Dhule. Government hackathon demo.">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>AGRIRIGHTS – Prototype</title>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Mukta:wght@400;600;800&display=swap">
-<style>
-:root{--bg:#E8EEF7;--panel:#fff;--ink:#0B2A5B;--ink2:#41567c;--line:#D3DDEE;--blue:#0B2A5B;--blue2:#16418A;--soft:#EEF3FB;--green:#1E9E5A;--greenbg:#E3F6EB;--red:#D93636;--amber:#B7791F;--phone:#0B1B38;
-box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
-@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#060E1F;--panel:#0F1D3A;--ink:#EAF0FB;--ink2:#9DB0D3;--line:#233459;--blue:#2F63C8;--blue2:#4A7BE0;--soft:#14264A;--green:#2DBE74;--greenbg:#10392A;--phone:#02070F}}
-:root[data-theme="dark"]{--bg:#060E1F;--panel:#0F1D3A;--ink:#EAF0FB;--ink2:#9DB0D3;--line:#233459;--blue:#2F63C8;--blue2:#4A7BE0;--soft:#14264A;--green:#2DBE74;--greenbg:#10392A;--phone:#02070F}
-*{box-sizing:border-box;margin:0}
-html{scroll-padding-top:env(safe-area-inset-top,0px)}
-body{background:var(--bg);color:var(--ink);font-family:"Mukta","Noto Sans Devanagari","Nirmala UI",system-ui,sans-serif;line-height:1.4}
-.top{display:flex;align-items:center;gap:14px;padding:14px 24px;background:var(--panel);border-bottom:1px solid var(--line);flex-wrap:wrap}
-.logo{width:34px;height:34px;border-radius:9px;background:var(--blue);color:#fff;display:grid;place-items:center;font-weight:800}
-.top h1{font-size:18px;font-weight:800}.top p{font-size:13px;color:var(--ink2)}
-.sp{flex:1}
-.top button{font:inherit;font-size:13px;border:1px solid var(--line);background:var(--soft);color:var(--ink);border-radius:8px;padding:6px 12px;cursor:pointer}
-.stage{display:flex;gap:28px;justify-content:center;flex-wrap:wrap;padding:28px 16px 40px}
-.col{display:flex;flex-direction:column;align-items:center;gap:12px}
-.cap{font-size:14px;font-weight:600;color:var(--ink2)}
-.phone{width:340px;height:700px;border-radius:40px;background:var(--phone);padding:10px;box-shadow:0 18px 40px rgba(11,42,91,.25);position:relative;transition:outline-color .3s;outline:3px solid transparent;outline-offset:6px}
-.phone.hl{outline-color:var(--green)}
-.screen{height:100%;border-radius:31px;background:#fff;color:#0B2A5B;overflow:hidden auto;display:flex;flex-direction:column;--line:#D3DDEE}
-.notch{height:22px;display:flex;justify-content:space-between;padding:6px 20px 0;font-size:11px;font-weight:600;color:#0B2A5B;flex:none}
-.bar{background:#0B2A5B;color:#fff;padding:14px 16px;flex:none}
-.bar b{display:block;font-size:19px;font-weight:800;letter-spacing:.3px}.bar span{font-size:13px;opacity:.85}
-.body{padding:14px;display:flex;flex-direction:column;gap:11px;flex:1}
-.card{border:1px solid #D3DDEE;border-radius:14px;padding:11px 12px;background:#fff}
-.lab{font-size:12px;color:#41567c}
-.lang{display:flex;align-items:center;justify-content:space-between;background:#EEF3FB;border-radius:12px;padding:10px 12px;font-weight:600}
-.lang span:last-child{background:#0B2A5B;color:#fff;border-radius:8px;padding:3px 10px;font-size:14px}
-.hero{text-align:center;padding:6px 4px;font-size:15px;color:#41567c}
-.hero big{display:block;font-size:22px;font-weight:800;color:#0B2A5B;margin-bottom:4px}
-.mic{border:0;font:inherit;cursor:pointer;width:100%;background:#0B2A5B;color:#fff;border-radius:22px;padding:22px 14px;font-weight:800;font-size:18px;display:flex;flex-direction:column;align-items:center;gap:10px;box-shadow:0 8px 20px rgba(11,42,91,.35)}
-.mic .ring{width:72px;height:72px;border-radius:50%;background:#fff;color:#0B2A5B;display:grid;place-items:center;position:relative}
-.mic.on .ring::after{content:"";position:absolute;inset:-8px;border-radius:50%;border:3px solid #fff;animation:p 1.1s infinite}
-@keyframes p{from{transform:scale(.8);opacity:1}to{transform:scale(1.35);opacity:0}}
-@media (prefers-reduced-motion:reduce){.mic.on .ring::after{animation:none}}
-.mic small{font-weight:600;font-size:13px;opacity:.9;min-height:18px}
-.foot{margin-top:auto;text-align:center;font-size:12px;color:#41567c;padding:6px}
-.gps{background:#0B2A5B;color:#fff;border-radius:14px;padding:11px 12px}
-.gps .h{display:flex;align-items:center;gap:8px;font-weight:800;font-size:14px}
-.dot{width:10px;height:10px;border-radius:50%;background:#35D487;box-shadow:0 0 0 0 #35D487;animation:p2 1.6s infinite}
-@keyframes p2{70%{box-shadow:0 0 0 8px transparent}}
-.gps .c{display:grid;grid-template-columns:1fr 1fr;gap:6px;margin-top:8px;font-size:13px}
-.gps .c div{background:rgba(255,255,255,.12);border-radius:8px;padding:6px 8px}
-.gps .t{margin-top:7px;font-size:12px;opacity:.95}
-.row{display:flex;gap:10px;align-items:center}
-.ico{width:36px;height:36px;border-radius:10px;background:#EEF3FB;display:grid;place-items:center;flex:none}
-.ok{color:#1E9E5A;font-weight:800;font-size:12px}
-.cam{border-radius:16px;background:linear-gradient(160deg,#1b3566,#0a1730);color:#fff;height:170px;position:relative;overflow:hidden;display:flex;align-items:flex-end;justify-content:center;padding:10px}
-.cam::before{content:"";position:absolute;inset:14px;border:2px dashed rgba(255,255,255,.45);border-radius:10px}
-.cam .tag{position:absolute;top:20px;left:22px;font-size:11px;background:rgba(0,0,0,.45);padding:2px 8px;border-radius:6px}
-.cam .lock{position:absolute;top:20px;right:22px;font-size:11px;background:#1E9E5A;padding:2px 8px;border-radius:6px}
-.cam .mid{position:absolute;inset:0;display:grid;place-items:center;font-size:13px;opacity:.75;text-align:center;padding:0 40px}
-.rec{position:relative;z-index:1;border:0;font:inherit;cursor:pointer;width:100%;background:#D93636;color:#fff;font-weight:800;font-size:15px;border-radius:12px;padding:11px;display:flex;justify-content:center;gap:8px;align-items:center}
-.rec i{width:12px;height:12px;border-radius:50%;background:#fff}
-.rec.on i{animation:p2 1s infinite;border-radius:3px}
-.guard{background:#FFF6E5;border:1px solid #F1D79C;color:#7a5410;border-radius:12px;padding:9px 11px;font-size:13px;display:flex;gap:9px;align-items:center}
-.go{border:0;font:inherit;cursor:pointer;width:100%;background:#1E9E5A;color:#fff;font-weight:800;font-size:18px;border-radius:16px;padding:17px;box-shadow:0 8px 18px rgba(30,158,90,.35)}
-.go:disabled{opacity:.55;cursor:not-allowed;box-shadow:none}
-.chk{width:104px;height:104px;border-radius:50%;background:#1E9E5A;display:grid;place-items:center;margin:6px auto 0;box-shadow:0 0 0 10px #E3F6EB}
-.big{text-align:center;font-size:20px;font-weight:800;color:#0B2A5B;line-height:1.25}
-.badge{background:#0B2A5B;color:#fff;border-radius:14px;padding:11px 12px;display:flex;gap:10px;align-items:center;font-size:13px}
-.track{display:flex;justify-content:space-between;margin:10px 4px 2px;position:relative}
-.track::before{content:"";position:absolute;left:10px;right:10px;top:9px;height:3px;background:#D3DDEE}
-.st{position:relative;text-align:center;font-size:11px;width:25%;color:#41567c}
-.st i{display:block;width:20px;height:20px;border-radius:50%;background:#D3DDEE;margin:0 auto 4px;border:3px solid #fff;position:relative}
-.st.d i{background:#1E9E5A}.st.n i{background:#0B2A5B}
-.timer{background:#0B2A5B;color:#fff;border-radius:16px;text-align:center;padding:13px 10px}
-.timer b{display:block;font-size:30px;font-weight:800;letter-spacing:1px;margin-top:2px}
-.timer small{font-size:12px;opacity:.85}
-.hint{max-width:340px;text-align:center;font-size:12px;color:var(--ink2)}
-</style>
-</head>
-<body>
-<header class="top">
-  <div class="logo">A</div>
-  <div><h1>AGRIRIGHTS – Prototype Dashboard</h1><p>Direct-to-Government (D2G) trust bridge · tap through the 3 screens</p></div>
-  <div class="sp"></div>
-  <button id="reset">Restart demo</button>
-</header>
-
-<main class="stage">
-<!-- Screen 1 -->
-<section class="col">
-  <div class="cap">Screen 1 – Onboarding</div>
-  <div class="phone" id="p1"><div class="screen">
-    <div class="notch"><span>9:41</span><span>5G ▮▮▮</span></div>
-    <div class="bar"><b>AGRIRIGHTS</b><span>Farmer Income Protection</span></div>
-    <div class="body">
-      <div class="hero"><big>नमस्कार, शेतकरी मित्रा</big>Report crop damage directly to the government. No middlemen.</div>
-      <div class="lang"><span>🌐 Language / भाषा</span><span>मराठी (Marathi)</span></div>
-      <button class="mic" id="mic" aria-label="Start Marathi voice report">
-        <span class="ring"><svg width="38" height="38" viewBox="0 0 24 24" fill="none" stroke="#0B2A5B" stroke-width="2.2" stroke-linecap="round"><rect x="9" y="3" width="6" height="12" rx="3" fill="#0B2A5B"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/></svg></span>
-        <span>मराठी व्हॉईस इनपुट<br>(Start Voice Report)</span>
-        <small id="micMsg">Tap and speak. No typing needed.</small>
-      </button>
-      <div class="card row"><div class="ico">🔒</div><div><b style="font-size:14px">Your report goes straight to the government</b><div class="lab">No agent. No fees. Voice only.</div></div></div>
-      <div class="foot">Powered by Bhashini AI Translation</div>
-    </div>
-  </div></div>
-</section>
-
-<!-- Screen 2 -->
-<section class="col">
-  <div class="cap">Screen 2 – 3-Click E-Panchnama</div>
-  <div class="phone" id="p2"><div class="screen">
-    <div class="notch"><span>9:42</span><span>5G ▮▮▮</span></div>
-    <div class="bar"><b>E-Panchnama Survey</b><span>Click 1: Location · Click 2: Record · Click 3: Submit</span></div>
-    <div class="body">
-      <div class="gps">
-        <div class="h"><span class="dot"></span>GPS Location &amp; Geo-Locking Active</div>
-        <div class="c"><div>Lat: <b id="lat">18.52043° N</b></div><div>Long: <b id="lon">73.85674° E</b></div></div>
-        <div class="t">🔐 Timestamp locked: <b id="ts">--</b></div>
-      </div>
-      <div class="card row"><div class="ico">📜</div><div><b style="font-size:14px">MahaBhulekh 7/12 Land Records</b><div class="ok">✔ Automatically Linked via API</div></div></div>
-      <div class="cam">
-        <span class="tag" id="camTag">LIVE CAMERA</span><span class="lock">🔒 LOCKED</span>
-        <div class="mid" id="camMid">Point at the damaged crop. Camera is live-only.</div>
-        <button class="rec" id="rec"><i></i><span id="recTxt">Record 30-Sec Crop Damage Video</span></button>
-      </div>
-      <div class="guard"><span style="font-size:20px">🛡️</span><span><b>OpenCV &amp; TensorFlow Guard Enabled</b><br>(No Gallery Uploads Allowed)</span></div>
-      <button class="go" id="go" disabled>Submit Digital Survey to Government</button>
-    </div>
-  </div></div>
-</section>
-
-<!-- Screen 3 -->
-<section class="col">
-  <div class="cap">Screen 3 – Disbursement &amp; Success</div>
-  <div class="phone" id="p3"><div class="screen">
-    <div class="notch"><span>9:44</span><span>5G ▮▮▮</span></div>
-    <div class="bar"><b>Survey Submitted</b><span>Ref: MH-PN-2026-084217</span></div>
-    <div class="body">
-      <div class="chk"><svg width="60" height="60" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></div>
-      <div class="big">100% Verified Digital Survey Report Generated</div>
-      <div class="badge"><span style="font-size:22px">⛓️</span><span><b>Tamper-Proof Record Written to Hyperledger Fabric Blockchain</b></span></div>
-      <div class="card">
-        <b style="font-size:14px">Instant PM-KISAN / PFMS Direct-to-Bank Payout Initiated</b>
-        <div class="track"><div class="st d"><i></i>Survey</div><div class="st d"><i></i>Verified</div><div class="st n"><i></i>PFMS</div><div class="st"><i></i>Bank</div></div>
-      </div>
-      <div class="timer"><small>Guaranteed Payout Settlement Within:</small><b id="cd">15 Days</b><small id="cdSub">15 d : 00 h : 00 m : 00 s</small></div>
-    </div>
-  </div></div>
-</section>
-</main>
-<p class="hint" style="margin:-16px auto 30px">Prototype simulation: all coordinates, IDs and timers are sample data.</p>
-
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&family=Noto+Sans+Devanagari:wght@400;600;700&display=swap" rel="stylesheet">
+<script src="https://cdn.tailwindcss.com/3.4.17"></script>
+<script src="https://cdn.jsdelivr.net/npm/react@18.3.1/umd/react.production.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/react-dom@18.3.1/umd/react-dom.production.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/htm@3.1.1/dist/htm.js"></script>
+<style>:root{color-scheme:dark}html,body{margin:0;background:#060F1E;font-family:Inter,'Noto Sans Devanagari',system-ui,sans-serif;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}.mr{font-family:'Noto Sans Devanagari',Inter,sans-serif}button{transition:all .15s}</style>
+</head><body><div id="root"></div>
 <script>
-(function(){
-var $=function(i){return document.getElementById(i)};
-var pad=function(n){return String(n).padStart(2,"0")};
-var d=new Date(),months=["Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"];
-$("ts").textContent=pad(d.getDate())+" "+months[d.getMonth()]+" "+d.getFullYear()+", "+pad(d.getHours())+":"+pad(d.getMinutes())+":"+pad(d.getSeconds())+" IST";
-// live GPS jitter
-var la=18.52043,lo=73.85674;
-setInterval(function(){la+=(Math.random()-.5)*2e-5;lo+=(Math.random()-.5)*2e-5;$("lat").textContent=la.toFixed(5)+"° N";$("lon").textContent=lo.toFixed(5)+"° E"},1200);
-function hl(id){["p1","p2","p3"].forEach(function(p){$(p).classList.toggle("hl",p===id)});$(id).scrollIntoView({behavior:"smooth",block:"center",inline:"center"})}
-// screen 1
-$("mic").onclick=function(){var m=$("mic");m.classList.add("on");$("micMsg").textContent="ऐकत आहे… (Listening…)";
- setTimeout(function(){m.classList.remove("on");$("micMsg").textContent="✔ Heard & translated by Bhashini";hl("p2")},2200)};
-// screen 2 recording
-var recT=null,secs=0,done=false;
-$("rec").onclick=function(){
- if(done||recT)return;var r=$("rec");r.classList.add("on");$("camTag").textContent="● REC";$("camMid").textContent="Recording live. Keep the crop in frame.";
- recT=setInterval(function(){secs++;$("recTxt").textContent="Recording 0:"+pad(Math.min(secs,30))+" / 0:30";
-  if(secs>=30){clearInterval(recT);recT=null;done=true;r.classList.remove("on");$("recTxt").textContent="✔ Video Recorded & Locked";$("camTag").textContent="LIVE CAMERA";$("camMid").textContent="AI check passed: live capture, no edits.";$("go").disabled=false}
- },250)};
-// screen 3
-var cdT=null;
-function startCd(){var end=Date.now()+15*86400000;clearInterval(cdT);
- cdT=setInterval(function(){var l=Math.max(0,end-Date.now()),dd=Math.floor(l/86400000),h=Math.floor(l/3600000)%24,m=Math.floor(l/60000)%60,s=Math.floor(l/1000)%60;
-  $("cdSub").textContent=dd+" d : "+pad(h)+" h : "+pad(m)+" m : "+pad(s)+" s"},1000)}
-$("go").onclick=function(){$("go").textContent="Submitted ✔";$("go").disabled=true;startCd();hl("p3")};
-startCd();
-$("reset").onclick=function(){location.reload()};
-})();
-</script>
-</body>
-</html>
+const {useState,useEffect}=React,h=htm.bind(React.createElement);
+const N='#0D2B59',G='#16A34A',R='#DC3545',A='#F59E0B';
+const T={
+en:{hi:'नमस्कार, शेतकरी मित्रा',direct:'Report crop damage directly to the government. No middlemen.',voice:'Marathi Voice Input',start:'Start Voice Report',tap:'Tap and speak. No typing needed.',nofee:'No agent. No fees. Voice-assisted reporting.',lang:'Language'},
+mr:{hi:'नमस्कार, शेतकरी मित्रा',direct:'पीक नुकसानीची तक्रार थेट सरकारकडे करा. मध्यस्थ नाही.',voice:'मराठी व्हॉईस इनपुट',start:'व्हॉईस रिपोर्ट सुरू करा',tap:'बटण दाबा आणि बोला. टाइप करण्याची गरज नाही.',nofee:'एजंट नाही. शुल्क नाही. आवाजाद्वारे तक्रार.',lang:'भाषा'},
+hi:{hi:'नमस्कार, शेतकरी मित्रा',direct:'फसल नुकसान की रिपोर्ट सीधे सरकार को दें। कोई बिचौलिया नहीं।',voice:'मराठी वॉइस इनपुट',start:'वॉइस रिपोर्ट शुरू करें',tap:'दबाएँ और बोलें। टाइप करने की ज़रूरत नहीं।',nofee:'कोई एजेंट नहीं। कोई शुल्क नहीं। आवाज़ से रिपोर्ट।',lang:'भाषा'}};
+const CH=['कॅमेरा उजवीकडे फिरवा.','नुकसान झालेले पीक जवळून दाखवा.','कॅमेरा डावीकडे फिरवा.','संपूर्ण शेताचा परिसर दाखवा.'];
+const Pill=({c,children})=>h`<span class="inline-flex items-center gap-1 rounded-full px-2 py-0.5 text-[10px] font-semibold" style=${{background:c+'20',color:c}}>${children}</span>`;
+const Card=({children,cls=''})=>h`<div class="bg-white rounded-2xl shadow p-3 mb-2.5 ${cls}">${children}</div>`;
+const Btn=({c=N,dis,onClick,children,cls=''})=>h`<button disabled=${dis} onClick=${onClick} class="w-full rounded-xl py-3 text-white font-bold text-[13px] ${cls}" style=${{background:dis?'#94a3b8':c}}>${children}</button>`;
+const Sim=()=>h`<div class="text-[9px] text-slate-400 text-center mt-1">Simulated service · sample data</div>`;
+function Phone({title,children,w=300}){return h`<div class="shrink-0 rounded-[34px] bg-black p-2 shadow-2xl" style=${{width:w}}><div class="rounded-[28px] overflow-hidden" style=${{background:'#F4F7FB'}}>
+<div class="text-white px-4 pt-2 pb-3" style=${{background:N}}><div class="flex justify-between text-[10px] opacity-80"><span>9:41</span><span>🔒 Secure · 5G ▮▮▮</span></div><div class="font-bold text-[15px] mt-1">AGRIRIGHTS</div><div class="text-[10px] opacity-80">${title}</div></div>
+<div class="p-3 overflow-y-auto text-[12px] text-slate-800" style=${{height:540}}>${children}</div></div></div>`}
+
+function Onboard({lang,setLang,next}){
+ const t=T[lang],[mic,setMic]=useState(0),[ok,setOk]=useState({otp:0,id:0,land:0,dev:0,con:0});
+ useEffect(()=>{if(mic==1){const x=setTimeout(()=>setMic(2),2000);return()=>clearTimeout(x)}},[mic]);
+ const all=Object.values(ok).every(Boolean);
+ const items=[['otp','Mobile OTP (sample: 482916)'],['id','Farmer ID MH-DH-0412'],['land','Farmland: Gat 214, Sanjori'],['dev','Device integrity check'],['con','I consent to data collection']];
+ return h`<div>
+ <div class="text-center py-2"><div class="mr text-[17px] font-bold" style=${{color:N}}>${t.hi}</div><div class="mr mt-1 text-slate-600">${t.direct}</div></div>
+ <div class="flex gap-1.5 mb-3 items-center"><span class="text-[11px]">🌐 ${t.lang}</span>${[['mr','मराठी'],['hi','हिन्दी'],['en','English']].map(([k,n])=>h`<button key=${k} onClick=${()=>setLang(k)} class="mr px-2.5 py-1.5 rounded-lg text-[11px] font-semibold border" style=${lang==k?{background:N,color:'#fff',borderColor:N}:{background:'#fff'}}>${n}</button>`)}</div>
+ <div class="text-center mb-3"><button onClick=${()=>setMic(1)} class="w-24 h-24 rounded-full text-4xl text-white shadow-lg ${mic==1?'animate-pulse':''}" style=${{background:mic==1?R:N}}>🎤</button>
+ <div class="mr font-bold mt-2">${t.voice}</div><div class="mr text-slate-500">${mic==1?'ऐकत आहे… / Listening…':mic==2?'“माझ्या कापसाचे पावसाने नुकसान झाले.” (sample)':t.tap}</div><div class="text-[10px] text-slate-400">Bhashini AI voice assistance (simulated)</div></div>
+ <${Card}>${items.map(([k,l])=>h`<label key=${k} class="flex items-center gap-2 py-1.5 border-b last:border-0 text-[12px]"><input type="checkbox" class="w-5 h-5" checked=${!!ok[k]} onChange=${()=>setOk({...ok,[k]:!ok[k]})}/><span>${l}</span>${ok[k]?h`<span class="ml-auto" style=${{color:G}}>✔</span>`:h`<span class="ml-auto text-amber-500 text-[10px]">pending</span>`}</label>`)}</${Card}>
+ <${Btn} c=${G} dis=${!all} onClick=${next}>🎙 ${t.start}</${Btn}>
+ <div class="mr text-center text-[11px] mt-2" style=${{color:N}}>🔒 ${t.nofee}</div><${Sim}/></div>`}
+
+function Survey({next,offline,setOffline}){
+ const [gps,setGps]=useState(0),[sec,setSec]=useState(0),[rec,setRec]=useState(false),[det,setDet]=useState(false),[asst,setAsst]=useState(false);
+ const done=sec>=30;
+ useEffect(()=>{if(!rec)return;const i=setInterval(()=>setSec(s=>{if(s>=30){setRec(false);return 30}return s+1}),150);return()=>clearInterval(i)},[rec]);
+ const ci=Math.min(3,Math.floor(sec/8)),can=done&&gps==2;
+ return h`<div>
+ <${Card}><div class="flex justify-between font-bold"><span>① Location</span>${gps==2?h`<${Pill} c=${G}>✔ Inside farm boundary</${Pill}>`:h`<${Pill} c=${A}>${gps==1?'Checking…':'Pending'}</${Pill}>`}</div>
+ <div class="mt-1 text-slate-600">Lat 20.9042° N · Long 74.7749° E · Accuracy ±4 m<br/>Geo-tagging + geo-fencing active · Server time 09:42:11</div>
+ <div class="my-2 h-20 rounded-lg relative" style=${{background:'#e2ecdc'}}><div class="absolute border-2 border-dashed rounded" style=${{inset:'12px 30px',borderColor:N}}></div><div class="absolute w-3 h-3 rounded-full ${gps==2?'':'opacity-40'}" style=${{background:gps==2?G:A,left:'48%',top:'45%'}}></div><span class="absolute right-1 bottom-0 text-[9px]">Farm boundary (sample)</span></div>
+ <${Btn} dis=${gps>0} onClick=${()=>{setGps(1);setTimeout(()=>setGps(2),1200)}}>📍 Verify my location</${Btn}></${Card}>
+ <${Card}><div class="font-bold mb-1">📜 MahaBhulekh 7/12 <${Pill} c=${G}>✔ Matched</${Pill}></div><div class="text-slate-600">Farmer ID MH-DH-0412 · Gat No. 214 · Sanjori, Dhule · 2.5 acres · boundary matched (simulated API)</div></Card>
+ <${Card}><div class="font-bold mb-1">② Live camera <span class="font-normal text-slate-500">· no gallery uploads</span></div>
+ <div class="rounded-xl text-white p-3 h-40 relative" style=${{background:'#111827'}}>
+ ${rec&&h`<div class="absolute top-2 left-2 flex items-center gap-1 text-[10px]"><span class="w-2 h-2 rounded-full animate-pulse" style=${{background:R}}></span>REC 0:${String(sec).padStart(2,'0')} · GPS ✔ · 🔒</div>`}
+ <div class="text-center pt-7 text-[11px] text-slate-300">${rec?'':done?'✔ Recording complete':'Point at the damaged crop'}</div>
+ ${rec&&h`<div class="mr text-center mt-2 text-[14px] font-bold" style=${{color:A}}>${CH[ci]}</div><div class="text-center text-[10px] mt-1">Challenge ${ci+1}/4 ${'●'.repeat(ci)}${'○'.repeat(3-ci)}</div>`}
+ <div class="absolute bottom-0 left-0 h-1" style=${{width:sec/30*100+'%',background:R}}></div></div>
+ <div class="mt-2"><${Btn} c=${R} dis=${rec||done||gps<2} onClick=${()=>{setSec(0);setRec(true)}}>● Record 30-sec video${gps<2?' (verify location first)':''}</${Btn}></div>
+ <div class="text-[10px] text-slate-500 mt-1">Background checks: optical flow, gyroscope, accelerometer, sensor fusion, replay detection (simulated)</div></Card>
+ <${Card}><div class="font-bold mb-1">🛡 Evidence protection</div><div class="flex flex-wrap gap-1">${['SHA-256','Signature','Timestamp','Session ID','Play Integrity','Encrypted upload','Tamper check','Duplicate check'].map(x=>h`<${Pill} key=${x} c=${done?G:A}>${done?'✔':'…'} ${x}</${Pill}>`)}</div>
+ <button class="text-[11px] mt-2 underline" style=${{color:N}} onClick=${()=>setDet(!det)}>${det?'Hide':'Show'} Security Details</button>
+ ${det&&h`<div class="text-[10px] text-slate-600 mt-1">Hash: 9f2c…a41e (sample) · Session SES-DH-20261214-0042 · Android Keystore signing · CameraX · Spring Boot + PostgreSQL/PostGIS · AWS S3 encrypted storage. Research targets only: 98% recall, below 1% false positives; not achieved results.</div>`}</Card>
+ <label class="flex items-center gap-2 mb-2 text-[11px]"><input type="checkbox" checked=${offline} onChange=${()=>setOffline(!offline)}/> 📴 Low network: save encrypted draft offline</label>
+ <${Btn} c=${G} dis=${!can} onClick=${next}>${offline?'Save draft (pending server verification)':'Submit Digital Survey to Government'}</${Btn}>
+ <button class="w-full mt-2 text-[11px] underline" style=${{color:N}} onClick=${()=>setAsst(!asst)}>Having trouble? Assisted verification</button>
+ ${asst&&h`<div class="mt-1 text-[11px] rounded-lg p-2 bg-amber-50">A revenue officer visit is requested. Helpline 1800-000-0000 (sample). Your draft stays saved.</div>`}</div>`}
+
+const CHK=['Farmer identity','Land record','GPS and geo-fencing','Device integrity','Live camera','Random challenge','Camera + sensor fusion','AI crop identification','AI damage detection','Video manipulation check','AI-generated media check','Duplicate claim check','Satellite cross-check','Weather data check','Digital signature'];
+function Verify({next}){
+ const [n,setN]=useState(0),[sat,setSat]=useState('after');
+ useEffect(()=>{if(n<16){const x=setTimeout(()=>setN(n+1),350);return()=>clearTimeout(x)}},[n]);
+ return h`<div>
+ <${Card}><div class="flex items-center gap-3"><div class="w-12 h-12 rounded-full border-4 flex items-center justify-center font-bold text-[11px]" style=${{borderColor:n>14?G:A,borderTopColor:n>14?G:'#fde68a'}}>${Math.round(Math.min(n,15)/15*100)}%</div><div><div class="font-bold">${n>14?'Checks complete':'Verifying your survey…'}</div><div class="text-slate-500">${n>14?'Sent to officer for review. AI never rejects you alone.':'Please wait'}</div></div></div></Card>
+ <${Card}>${CHK.map((c,i)=>h`<div key=${c} class="flex justify-between py-0.5"><span>${i+1}. ${c}</span><span style=${{color:i<n?G:A}}>${i<n?'✔':i==n?'◔':'…'}</span></div>`)}</${Card}>
+ <${Card}><div class="font-bold mb-1">AI crop damage assessment <span class="font-normal text-[10px] text-slate-400">(simulated)</span></div><div class="grid grid-cols-2 gap-1 text-slate-700"><span>Crop: Cotton</span><span>Registered: 2.5 acres</span><span>Affected: 1.8 acres</span><span>Damage: 72%</span><span class="col-span-2">Reason: Heavy rainfall</span></div></Card>
+ <${Card}><div class="flex gap-1 mb-1">${['before','after','ndvi'].map(k=>h`<button key=${k} onClick=${()=>setSat(k)} class="flex-1 py-1.5 rounded-lg text-[11px] font-semibold border" style=${sat==k?{background:N,color:'#fff'}:{}}>${k=='ndvi'?'NDVI':k=='before'?'Before':'After'}</button>`)}</div>
+ <div class="h-20 rounded-lg flex items-end p-1 text-[10px] text-white" style=${{background:sat=='before'?'linear-gradient(#4d7c0f,#65a30d)':sat=='after'?'linear-gradient(#a16207,#78716c)':'linear-gradient(90deg,#16A34A 35%,#F59E0B 35% 70%,#DC3545 70%)'}}>${sat=='ndvi'?'NDVI 0.71 → 0.29 (sample)':'Sentinel-2 view (sample image)'}</div>
+ <div class="text-[10px] text-slate-500 mt-1">Sentinel-1/2 via Earth Engine · IMD rainfall: 142 mm in 48 h (simulated)</div></Card>
+ <${Btn} c=${G} dis=${n<16} onClick=${next}>Continue</${Btn}></div>`}
+
+const STEPS=['Survey submitted','AI verification','Officer approval','PFMS processing','Bank credited'];
+function Success({offline}){
+ const [s,setS]=useState(offline?0:1),[m,setM]=useState('');
+ return h`<div class="text-center"><div class="w-16 h-16 rounded-full mx-auto flex items-center justify-center text-3xl text-white" style=${{background:offline?A:G}}>${offline?'⏳':'✔'}</div>
+ <div class="text-[16px] font-bold mt-2">Survey ${offline?'Saved Offline':'Submitted'}</div><div class="text-slate-500">Ref: MH-DH-2026-084217</div>
+ ${offline&&h`<div class="mt-2 rounded-lg p-2 bg-amber-50 text-[11px]">Pending server verification. It syncs automatically when internet returns.</div>`}
+ <div class="text-left mt-3"><${Card}>${STEPS.map((x,i)=>h`<div key=${x} class="flex gap-2 items-center py-1"><span class="w-5 h-5 rounded-full text-white text-[10px] flex items-center justify-center" style=${{background:i<s?G:i==s?A:'#cbd5e1'}}>${i<s?'✔':i+1}</span><span class=${i<=s?'font-semibold':'text-slate-400'}>${x}</span></div>`)}
+ <button class="mt-1 text-[11px] underline" style=${{color:N}} onClick=${()=>setS(Math.min(4,s+1))}>Simulate next stage</button></${Card}>
+ <${Card}><div class="text-[11px]">⛓ Tamper-evident record on Hyperledger Fabric<br/>Tx: 0x7a3f…c19d (sample)<br/>🏦 Bank: verified · PM-KISAN/PFMS demo, subject to scheme authorization<br/>Compensation: ${s>=2?'approved':'awaiting approval'}. No fixed payment date is promised.</div></Card></div>
+ <div class="grid grid-cols-2 gap-2"><${Btn} onClick=${()=>setM('Digital Survey Report downloaded (simulated).')}>⬇ Report</${Btn}><${Btn} c=${A} onClick=${()=>setM('Complaint form opened. Helpline 1800-000-0000 (sample).')}>Complaint / Appeal</${Btn}></div>
+ <div class="grid grid-cols-2 gap-2 mt-2"><${Btn} c="#475569" onClick=${()=>setM('SMS alerts on.')}>SMS</${Btn}><${Btn} c="#475569" onClick=${()=>setM('WhatsApp alerts on.')}>WhatsApp</${Btn}></div>
+ ${m&&h`<div class="mt-2 text-center text-[11px] font-semibold" style=${{color:N}}>${m}</div>`}</div>`}
+
+const APPS=[['MH-DH-084217','Ramesh Patil','Sanjori',12],['MH-DH-084230','Sunita Pawar','Sakri',28],['MH-DH-084251','Kiran Bhosale','Shirpur',47],['MH-DH-084266','Anil More','Dhule',72]];
+const cat=r=>r<=15?['Low',G]:r<=35?['Medium',A]:r<=60?['High','#EA580C']:['Critical',R];
+function Officer({wide}){
+ const [sel,setSel]=useState(0),[role,setRole]=useState('Tehsildar'),[pend,setPend]=useState(null),[log,setLog]=useState(['09:40 Officer login (sample)']);
+ const a=APPS[sel],[c,col]=cat(a[3]);
+ const act=x=>{const sens=['Approve','Reject'].includes(x);if(sens){setPend(x);setLog(['Requested: '+x+' on '+a[0]+' (awaiting 2nd officer)',...log])}else setLog([x+' → '+a[0],...log])};
+ return h`<div class=${wide?'':'text-[11px]'}>
+ <div class="grid grid-cols-3 gap-1.5 mb-2 text-center">${[['Total',1284],['Verified',912],['Pending',241],['Suspicious',38],['Approved',640],['Rejected',27]].map(([k,v])=>h`<div key=${k} class="bg-white rounded-xl shadow py-2"><div class="font-bold text-[15px]" style=${{color:N}}>${v}</div><div class="text-[10px] text-slate-500">${k}</div></div>`)}</div>
+ <div class="text-[10px] text-slate-400 mb-1">Sample statistics · Dhule district villages: Sanjori 212, Sakri 187, Shirpur 164</div>
+ <${Card}>${APPS.map((x,i)=>h`<button key=${x[0]} onClick=${()=>{setSel(i);setPend(null)}} class="w-full flex justify-between py-1.5 border-b last:border-0 text-left ${sel==i?'font-bold':''}"><span>${x[1]} · ${x[2]}</span><${Pill} c=${cat(x[3])[1]}>${x[3]}</${Pill}></button>`)}</${Card}>
+ <${Card}><div class="font-bold">AI Fraud Risk: <span style=${{color:col}}>${a[3]} / 100 · ${c}</span></div><div class="text-[10px] text-slate-500">Illustrative thresholds: 0–15 Low, 16–35 Medium, 36–60 High, 61–100 Critical. Advisory only; officer decides.</div>
+ <div class="mt-1 text-slate-600">${a[0]} · Cotton · 72% damage · 7/12 matched · duplicate check ${a[3]>60?'flagged':'clear'} · satellite and IMD data consistent (simulated)</div></Card>
+ <div class="mb-1">Role: <select class="border rounded p-1" value=${role} onChange=${e=>setRole(e.target.value)}><option>Tehsildar</option><option>Senior Officer</option></select></div>
+ <div class="grid grid-cols-2 gap-1.5">${['Approve','Request Evidence','Physical Inspection','Return for Correction','Reject','Escalate to Senior','Review Appeal'].map(x=>h`<button key=${x} onClick=${()=>act(x)} class="rounded-lg py-2 text-white text-[11px] font-semibold" style=${{background:x=='Reject'?R:x=='Approve'?G:N}}>${x}</button>`)}</div>
+ ${pend&&h`<div class="mt-2 p-2 rounded-lg bg-amber-50">Dual approval: ${pend} needs a second officer. ${role=='Senior Officer'?h`<button class="underline font-bold" onClick=${()=>{setLog([pend+' confirmed by Senior Officer · hash logged on ledger',...log]);setPend(null)}}>Confirm as Senior Officer</button>`:'Switch role to Senior Officer to confirm.'}</div>`}
+ <${Card} cls="mt-2"><div class="font-bold">Audit trail</div>${log.slice(0,5).map((l,i)=>h`<div key=${i} class="text-[10px] text-slate-600">• ${l}</div>`)}</${Card}></div>`}
+
+function App(){
+ const [mode,setMode]=useState('present'),[lang,setLang]=useState('mr'),[scr,setScr]=useState(0),[off,setOff]=useState(false);
+ const nav=['Onboarding','E-Panchnama','AI Verification','Submitted','Officer'];
+ const go=i=>()=>setScr(i);
+ const S=[h`<${Onboard} lang=${lang} setLang=${setLang} next=${go(1)}/>`,h`<${Survey} next=${go(2)} offline=${off} setOffline=${setOff}/>`,h`<${Verify} next=${go(3)}/>`,h`<${Success} offline=${off}/>`,h`<${Officer}/>`];
+ const T2=['Farmer Income Protection','E-Panchnama Survey · 3 clicks','Verification','Application Status','Officer Dashboard'];
+ return h`<div class="text-white p-4 min-h-screen">
+ <div class="flex flex-wrap items-center gap-2 mb-4 max-w-6xl mx-auto"><div class="font-bold text-lg">AGRIRIGHTS <span class="text-sm font-normal opacity-70">· prototype, simulated services</span></div>
+ <div class="ml-auto flex gap-1">${[['present','Presentation'],['click','Clickable']].map(([k,n])=>h`<button key=${k} onClick=${()=>setMode(k)} class="px-3 py-2 rounded-lg text-sm font-semibold" style=${{background:mode==k?'#fff':'#1e3a66',color:mode==k?N:'#fff'}}>${n}</button>`)}</div></div>
+ ${mode=='present'?h`<div class="flex gap-5 overflow-x-auto pb-4 justify-start xl:justify-center">${S.map((s,i)=>h`<div key=${i}><div class="text-center text-sm mb-2 opacity-80">${i+1}. ${nav[i]}</div><${Phone} title=${T2[i]}>${s}</${Phone}></div>`)}</div>`
+ :h`<div><div class="flex flex-wrap justify-center gap-1 mb-3">${nav.map((n,i)=>h`<button key=${n} onClick=${go(i)} class="px-3 py-2 rounded-lg text-sm" style=${{background:scr==i?'#fff':'#1e3a66',color:scr==i?N:'#fff'}}>${i+1}. ${n}</button>`)}</div><div class="flex justify-center"><${Phone} title=${T2[scr]} w=${340}>${S[scr]}</${Phone}></div></div>`}
+ <div class="text-center text-[11px] opacity-60 mt-4 max-w-2xl mx-auto">Prototype only. Government integrations (MahaBhulekh, PFMS, Bhashini, Sentinel, IMD, Hyperledger) are simulated. Fraud detection targets (98% recall, under 1% false positives) are research goals, not achieved results. No payment or outcome is guaranteed.</div></div>`}
+ReactDOM.createRoot(document.getElementById('root')).render(h`<${App}/>`);
+</script></body></html>
